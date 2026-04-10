@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LISONJS Tools</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:#000;
+color:#fff;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* HOME */
+#home{
+padding:28px 16px 20px;
+transition:opacity .25s ease, transform .25s ease;
+will-change:transform,opacity;
+}
+
+.header{text-align:center;margin-bottom:28px}
+
+.logo-img{
+width:72px;
+height:72px;
+object-fit:contain;
+filter:brightness(0) invert(1);
+margin-bottom:6px;
+}
+
+.sub{font-size:11px;color:#555;letter-spacing:3px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.card{
+background:#0f0f0f;
+border:1px solid #1e1e1e;
+border-radius:16px;
+padding:14px 12px;
+text-align:center;
+cursor:pointer;
+transition:transform .15s ease;
+will-change:transform;
+}
+
+.card:active{
+transform:scale(.96);
+}
+
+.preview{
+height:52px;
+background:#000;
+border-radius:10px;
+margin-bottom:9px;
+display:flex;
+align-items:center;
+justify-content:center;
+border:1px solid #1a1a1a;
+}
+
+.sq{width:26px;height:26px;background:#fff}
+.circ{width:26px;height:26px;background:#fff;border-radius:50%}
+.pol{width:28px;height:34px;background:#fff;padding:3px}
+.doc{width:24px;height:32px;background:#fff}
+.uno{width:24px;height:32px;background:#fff;border-radius:5px}
+.vis{width:36px;height:22px;background:#fff}
+.a4s{width:22px;height:32px;background:#fff}
+.a4p{width:22px;height:32px;background:#fff;border:2px solid #777}
+
+.four,.round{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:2px;
+width:26px;
+height:26px;
+}
+
+.four div{background:#fff}
+.round div{background:#fff;border-radius:3px}
+
+.card-title{font-size:12px;font-weight:700}
+
+.footer{
+margin-top:24px;
+text-align:center;
+font-size:10px;
+color:#444;
+padding:12px 0;
+border-top:1px solid #111;
+}
+
+/* TOOL PAGE */
+#tool-page{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#fff;
+z-index:9999;
+opacity:0;
+pointer-events:none;
+transform:translate3d(0,20px,0);
+transition:opacity .25s ease, transform .25s ease;
+will-change:transform,opacity;
+}
+
+#tool-page.active{
+opacity:1;
+pointer-events:auto;
+transform:translate3d(0,0,0);
+}
+
+#tool-frame{
+width:100%;
+height:100%;
+border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="home">
+  <div class="header">
+    <img src="https://i.postimg.cc/kMZknh1q/Picsart-26-04-09-22-42-02-715.png" class="logo-img">
+    <div class="sub">TOOLS</div>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="open_('quadrado')"><div class="preview"><div class="sq"></div></div><div class="card-title">Quadrado</div></div>
+    <div class="card" onclick="open_('circulo')"><div class="preview"><div class="circ"></div></div><div class="card-title">Círculo</div></div>
+    <div class="card" onclick="open_('polaroid')"><div class="preview"><div class="pol"></div></div><div class="card-title">Polaroid</div></div>
+    <div class="card" onclick="open_('investigacao')"><div class="preview"><div class="doc"></div></div><div class="card-title">Investigação</div></div>
+    <div class="card" onclick="open_('uno')"><div class="preview"><div class="uno"></div></div><div class="card-title">UNO</div></div>
+    <div class="card" onclick="open_('visita')"><div class="preview"><div class="vis"></div></div><div class="card-title">Cartão Visita</div></div>
+    <div class="card" onclick="open_('a4')"><div class="preview"><div class="a4s"></div></div><div class="card-title">A4</div></div>
+    <div class="card" onclick="open_('a4premium')"><div class="preview"><div class="a4p"></div></div><div class="card-title">A4 Premium</div></div>
+    <div class="card" onclick="open_('4partes')"><div class="preview"><div class="four"><div></div><div></div><div></div><div></div></div></div><div class="card-title">4 Partes</div></div>
+    <div class="card" onclick="open_('4bordas')"><div class="preview"><div class="round"><div></div><div></div><div></div><div></div></div></div><div class="card-title">4 Bordas</div></div>
+  </div>
+
+  <div class="footer">The Sc • Creator @lisonjs</div>
+</div>
+
+<div id="tool-page">
+  <iframe id="tool-frame" loading="lazy"></iframe>
+</div>
+
+<script>
+var links={
+quadrado:"https://comsellomo4.github.io/4-Partes-Quadrado-Dividir-em-4/",
+circulo:"https://comsellomo4.github.io/C-rculo-Imagem-circular.html/",
+polaroid:"https://comsellomo4.github.io/Polaroid-Moldura-polaroid/",
+investigacao:"https://comsellomo4.github.io/Investiga-o-Documento.html/",
+uno:"https://comsellomo4.github.io/Cartas-UNO-Cartas-estilo.html/",
+visita:"https://comsellomo4.github.io/Cart-o-Visita-Cart-o-profissional.html/",
+a4:"https://comsellomo4.github.io/A4-Completo-Imagem-A4/",
+a4premium:"https://comsellomo4.github.io/A4-Premium-Layout-premium.html/",
+"4partes":"https://comsellomo4.github.io/4-Partes-Quadrado-Dividir-em-4/",
+"4bordas":"https://comsellomo4.github.io/4-Bordas-Bordas-arredondadas/"
+};
+
+var home=document.getElementById("home");
+var toolPage=document.getElementById("tool-page");
+var frame=document.getElementById("tool-frame");
+
+function open_(key){
+let url = links[key];
+
+home.style.opacity="0";
+home.style.transform="translate3d(0,-10px,0)";
+
+toolPage.classList.add("active");
+
+frame.src = url;
+
+/* fallback silencioso */
+setTimeout(()=>{
+try{
+if(!frame.contentDocument || frame.contentDocument.body.innerHTML === ""){
+window.location.replace(url);
+}
+}catch(e){
+window.location.replace(url);
+}
+},800);
+}
+
+toolPage.addEventListener("dblclick",function(){
+toolPage.classList.remove("active");
+
+home.style.opacity="1";
+home.style.transform="translate3d(0,0,0)";
+
+setTimeout(()=>{
+frame.src="";
+},200);
+});
+</script>
+
+</body>
+</html>
